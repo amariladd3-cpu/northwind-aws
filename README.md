@@ -1,2 +1,2 @@
 # northwind-aws
-Hands on Jr. Cloud engineering project
+Hands on Cloud engineering project
