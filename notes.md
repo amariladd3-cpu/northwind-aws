@@ -14,3 +14,9 @@ Checked: systemctl status nginx showed failed; sudo nginx -t pointed to a bad li
 Cause: an invalid line in the site config.
 Fix: removed the line, nginx -t passed, restarted.
 Prevention: always run nginx -t before restarting or reloading.
+
+Symptom: the site showed 403 Forbidden.
+Checked: the error log said "Permission denied" on index.html; ls -l showed no permissions.
+Cause: the file's permissions blocked Nginx from reading it.
+Fix: chmod 644, so the owner can read and write and everyone else, including Nginx, can read.
+Prevention: web files should be 644 and folders 755.
